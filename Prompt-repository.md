@@ -1,8 +1,10 @@
 
-## Research gap prompt
+## Research gap and future research prompt
+1. After literature review select X primary studies.
+2. Modify and insert following prompt
 
 ````
-Based on the 16 primary studies using critical analysis identify research gaps and future research directions across the literature.
+Based on the [X] primary studies using critical analysis identify research gaps and future research directions across the literature.
 Focus on:
 
    1. Explicit statements about future work, limitations, or unresolved questions
