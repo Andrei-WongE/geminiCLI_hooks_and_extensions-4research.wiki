@@ -1,9 +1,9 @@
 
-Research gap
+## Research gap prompt
 
-`` 
-   Based on the 16 primary studies using critical analysis identify research gaps and future research directions across the literature.
-   Focus on:
+````
+Based on the 16 primary studies using critical analysis identify research gaps and future research directions across the literature.
+Focus on:
 
    1. Explicit statements about future work, limitations, or unresolved questions
    2. Implicit gaps where authors note uncertainty, conflicting evidence, or lack of data
@@ -49,5 +49,5 @@ Research gap
    - Brief interpretation of the research opportunity
    - Potential research question it suggests
 
-   Prioritize gaps that appear most significant or frequently mentioned.
-``
+Prioritize gaps that appear most significant or frequently mentioned.
+````
