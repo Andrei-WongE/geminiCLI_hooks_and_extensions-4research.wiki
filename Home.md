@@ -1,1 +1,1 @@
-Welcome to the geminiCLI_hooks_and_extensions-4research wiki!
+Repository of prompts and output examples.
