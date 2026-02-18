@@ -53,3 +53,14 @@ Focus on:
 
 Prioritize gaps that appear most significant or frequently mentioned.
 ````
+## Literature and Conceptual Framework Visualisation prompt
+1. After literature review select X primary studies.
+2. Install visual-explainer skills from @nicobailon, amen bro!
+3. Modify and insert following prompt
+
+````
+Summarize the conceptual flow across these papers in @/Boundaries/ Use visual-explainer to generate a Mermaid flowchart showing the conceptual framework of
+   boundaries.
+````
+Output
+[social-boundaries-framework.html](https://github.com/user-attachments/files/25389023/social-boundaries-framework.html)
