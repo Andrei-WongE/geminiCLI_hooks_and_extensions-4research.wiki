@@ -157,237 +157,439 @@ Do not repeat findings from Steps 1–6. Synthesise only what the step-by-step v
 
 ## Pre adversarial review context generation
 ````
-This is the task>
+/ponytail full
 
-# Task: build a compact AI reference pack
-Prepare Spatial_bayesian_models.qmd for later comparison with Sections 3 and 7 of the targets pipeline.
+# Task
 
-This is a preprocessing task only. Do not audit or modify the statistical models yet.
+Prepare a compact, traceable reference pack for a later audit of Sections 3
+and 7 of the targets pipeline.
 
-The HTML is large and contains embedded Quarto resources. Do not repeatedly load the complete file into model context.
+This is a PRE-AUDIT preprocessing task only.
 
-## Reference-source policy
-Use "Spatial_bayesian_models.qmd" as the primary statistical reference.
+Do not perform the substantive statistical audit.
+Do not classify model configurations as correct or incorrect.
+Do not modify the pipeline, model code, source documentation, renv.lock,
+data, or targets store.
+Do not run or refit models.
+Do not run tar_make() or any other target-building command.
 
-Do not routinely read "Spatial_bayesian_models.html". The HTML is a rendered, self-contained output and contains substantial presentation infrastructure.
+Work only inside the current project root. Do not search parent directories.
 
-Use the HTML only when:
+# Operating principles
 
-the QMD is unavailable or incomplete;
-a relevant result was generated during rendering and is absent from the QMD;
-a table, equation, figure, callout or code output does not appear correctly in the QMD source;
-rendered content must be verified;
-a discrepancy between source and rendered output is suspected.
-When the QMD and HTML disagree:
+Apply Ponytail full mode:
 
-report the discrepancy;
-determine whether the HTML was rendered from the current QMD;
-compare file modification times where available;
-inspect the relevant QMD code chunk;
-do not silently assume either file is current.
-Use current documentation for the installed R package version to verify function signatures, defaults, deprecated arguments and prior parameterisations. The QMD remains the methodological reference, but it does not override current package behaviour.
+- inspect the existing project before creating anything;
+- reuse existing source documents and project tools;
+- prefer deterministic extraction over AI summarisation;
+- prefer the QMD/Rmd source over rendered HTML;
+- create only artifacts required for the later audit;
+- do not install packages or create unnecessary abstractions;
+- do not sacrifice traceability, validation or error handling.
 
-### Step 1: prefer source
-Search the project for the source document used to generate:
-
-Spatial_bayesian_models.html
-
-Look for likely files such as:
-
-Spatial_bayesian_models.qmd
-Spatial_bayesian_models.Rmd
-Spatialbayesianmodels.qmd
-Spatialbayesianmodels.Rmd
-files named in the HTML metadata or embedded source
-If an authoritative .qmd or .Rmd source exists, use it instead of parsing the rendered HTML.
-
-Do not confuse it with:
-
-"Spatial Social Boundaries PhD Pipeline: Technical Synthesis.qmd"
-
-The latter describes the pipeline; it is not necessarily the source of the Bayesian-model reference.
-
-### Step 2: extract main content
-If no source document exists, parse Spatial_bayesian_models.html locally.
-
-Reuse installed packages or base R functionality. Do not install a new package unless no existing tool can perform reliable HTML parsing.
-
-Retain only the substantive contents of:
-
-main#quarto-document-content
-
-Remove:
-
-script elements;
-style elements;
-embedded fonts and base64 resources;
-MathJax and Bootstrap assets;
-navigation and table-of-contents markup;
-copy buttons and tooltips;
-headers and footers unrelated to model content;
-the Quarto embedded-source modal;
-repeated source-code copies;
-generated JavaScript;
-purely decorative material.
-Preserve:
-
-heading hierarchy;
-paragraphs;
-callout warnings and notes;
-equations in readable text or source notation;
-model-configuration examples;
-tables;
-short R code examples where they specify model configuration;
-citations and external documentation links;
-HTML anchor IDs.
-Do not summarise substantive statistical content during extraction.
-
-### Step 3: split by section
-Split the cleaned content at level-2 headings, with level-1 headings retained as parent metadata.
-
-Create one Markdown file per substantive section.
-
-Use stable filenames based on the HTML anchor, for example:
-
-proper-car-model.md
-sec-leroux.md
-bym2-model.md
-car-dissimilarity-model.md
-locally-adaptive-model.md
-general-guidance-for-boundary-models.md
-bayesian-model-evaluation-and-prior-sensitivity.md
-spatial-confounding-and-model-selection.md
-prior-sensitivity-and-robustness.md
-software-implementation-and-workflow.md
-Store the files under:
+This task may write only under:
 
 .ai-context/spatial-models/
 
-Do not add this folder to the targets pipeline.
+# TypeSafe policy
 
-### Step 4: create manifest
+Do not use TypeSafe AI during this pre-audit task.
+
+Reference discovery, heading extraction, file selection and pipeline mapping
+should be performed deterministically from project structure and source files.
+TypeSafe is reserved for optional atomic verification during the later audit.
+
+# Step 1: identify project files
+
+Locate, without searching above the project root:
+
+- AGENTS.md;
+- README.md, README.qmd, README.Rmd or README.m;
+- "Spatial Social Boundaries PhD Pipeline: Technical Synthesis.qmd";
+- _targets.R;
+- scripts and functions directly used by Sections 3 and 7;
+- Spatial_bayesian_models.qmd or the equivalent source QMD/Rmd;
+- Spatial_bayesian_models.html;
+- renv.lock, if present.
+
+Do not assume a file exists merely because it was named in the prompt.
+
+Record exact paths and missing files.
+
+# Step 2: determine reference provenance
+
+Determine whether a QMD or Rmd file is the source of
+Spatial_bayesian_models.html.
+
+Compare, where available:
+
+- document title;
+- author;
+- render date;
+- heading hierarchy;
+- HTML metadata;
+- source references embedded in the HTML;
+- file modification times;
+- distinctive section anchors.
+
+Use this reference hierarchy:
+
+1. Current QMD/Rmd source that generated the HTML.
+2. Extracts produced from that source.
+3. Spatial_bayesian_models.html only for:
+   - content generated during rendering;
+   - equations, tables, code output or callouts absent from source;
+   - ambiguous extraction;
+   - suspected source/render discrepancies.
+4. Current installed-package documentation for function signatures, defaults,
+   parameterisations and deprecations during the later audit.
+
+Do not treat the HTML as the primary reference when its current source QMD/Rmd
+is available.
+
+If provenance cannot be established, record that limitation without guessing.
+
+# Step 3: choose output directory
+
+Use this stable output directory:
+
+.ai-context/spatial-models/
+
+If it does not exist, create it.
+
+If generated pre-audit files already exist:
+
+1. inspect whether they correspond to the current reference source and current
+   pipeline;
+2. if they are current and complete, reuse them;
+3. if they are stale, move only the previously generated files to:
+
+   .ai-context/spatial-models/archive/YYYYMMDD-HHMMSS/
+
+4. regenerate the stable files in .ai-context/spatial-models/.
+
+Do not move or overwrite original project documentation or pipeline files.
+
+# Step 4: create source status
+
 Create:
 
-.ai-context/spatial-models/manifest.csv
+.ai-context/spatial-models/SOURCE_STATUS.md
 
-with these columns:
+Record:
 
-reference_id
-parent_section
-section_number
-heading
-html_anchor
-output_file
-model_family
-software_packages
-main_topics
-warning_count
-configuration_example_present
-source_character_count
-extracted_character_count
-Use stable IDs such as:
+- project root;
+- exact reference QMD/Rmd path;
+- exact rendered HTML path;
+- reference source selected;
+- evidence linking source and HTML;
+- modification dates;
+- whether source and HTML appear synchronized;
+- discrepancies;
+- missing context files;
+- operating-system and R version;
+- renv.lock availability;
+- preprocessing limitations.
 
-REF-CAR-PROPER
-REF-LEROUX
-REF-BYM2
-REF-CAR-DISSIMILARITY
-REF-LOCAL-ADAPTIVE
-REF-WOMBLING-GUIDANCE
-REF-MODEL-EVALUATION
-REF-SPATIAL-CONFOUNDING
-REF-PRIOR-SENSITIVITY
-REF-SOFTWARE-WORKFLOW
-Do not use an LLM to assign the first-pass section boundaries. Use document structure and anchor IDs.
+Keep this factual. Do not audit model validity.
 
-### Step 5: create concise index
-Create:
+# Step 5: map pipeline implementation
 
-.ai-context/spatial-models/INDEX.md
+Read these files first:
 
-For each extracted section, record only:
+1. AGENTS.md
+2. the actual README file found
+3. "Spatial Social Boundaries PhD Pipeline: Technical Synthesis.qmd"
+4. _targets.R
 
-reference ID;
-heading;
-HTML anchor;
-model family;
-principal software/package;
-available configuration topics;
-warnings or operational notes present;
-output filename.
-Do not summarise every equation or paragraph.
+Then inspect only the scripts, functions and configuration objects required to
+identify the implementation of Sections 3 and 7.
 
-Keep INDEX.md below 5,000 words.
+Identify:
 
-### Step 6: pipeline relevance map
-Inspect only enough of these files to identify the actual Section 3 and Section 7 model names and implementation locations:
+- the three Section 3 boundary-detection model types;
+- their target names;
+- their implementation scripts and functions;
+- their direct inputs and outputs;
+- the three Section 7 outcome types;
+- their target names;
+- their implementation scripts and functions;
+- the Section 3 outputs used by Section 7;
+- shared adjacency, weights, prior, control and configuration objects.
 
-AGENTS.md
-README.md
-"Spatial Social Boundaries PhD Pipeline: Technical Synthesis.qmd"
-_targets.R
 Create:
 
 .ai-context/spatial-models/PIPELINE_MAP.md
 
-Include:
+Use this table:
 
-| Pipeline section | Model/outcome | Target | Function/script | Search terms | Candidate reference IDs |
+| Pipeline section | Model/outcome | Target | Function | Source file | Direct inputs | Outputs | Reference search terms | Candidate reference IDs |
 
-Do not validate the models yet.
+Also include a compact dependency path for each model.
 
-Do not inspect unrelated implementation files during this preprocessing task.
+Do not judge whether the implementation is correct.
 
-### Step 7: selected reference list
+# Step 6: create reference index
+
+Extract the heading hierarchy from the selected source QMD/Rmd.
+
+Use HTML headings and anchors only when:
+
+- no source QMD/Rmd is available;
+- an HTML-only generated section is relevant;
+- an anchor must be mapped to source content.
+
+Create:
+
+.ai-context/spatial-models/INDEX.md
+
+For each potentially relevant section, record:
+
+- stable reference ID;
+- section number;
+- heading;
+- parent heading;
+- source file;
+- source line range, when reliable;
+- HTML anchor, when available;
+- model family;
+- software packages mentioned;
+- topics covered;
+- whether it contains equations;
+- whether it contains configuration code;
+- whether it contains warnings or known issues.
+
+Use stable IDs such as:
+
+- REF-CAR-PROPER
+- REF-LEROUX
+- REF-BYM2
+- REF-CAR-DISSIMILARITY
+- REF-LOCAL-ADAPTIVE
+- REF-WOMBLING-GUIDANCE
+- REF-MULTIVARIATE-BOUNDARIES
+- REF-MODEL-EVALUATION
+- REF-SPATIAL-CONFOUNDING
+- REF-PRIOR-SENSITIVITY
+- REF-COMPUTATION
+- REF-SOFTWARE-WORKFLOW
+- REF-TWO-STAGE-UNCERTAINTY
+
+Create IDs from actual content. Do not create an ID for a topic that is absent.
+
+Do not copy the full reference text into INDEX.md.
+
+# Step 7: select relevant reference sections
+
+Using PIPELINE_MAP.md and INDEX.md, select only sections relevant to:
+
+- each of the three Section 3 models;
+- each of the three Section 7 outcome models;
+- boundary-value construction;
+- adjacency and spatial weights;
+- priors and hyperpriors;
+- model fitting and diagnostics;
+- spatial confounding;
+- prior sensitivity;
+- two-stage modelling;
+- generated regressors;
+- uncertainty propagation from Section 3 to Section 7;
+- software configuration and known issues.
+
 Create:
 
 .ai-context/spatial-models/SELECTED_REFERENCES.md
 
-Include only the reference sections likely to be needed for:
+Use this table:
 
-each of the three Section 3 boundary models;
-each of the three Section 7 outcome models;
-Section 3-to-7 uncertainty propagation;
-priors and prior sensitivity;
-spatial confounding;
-model diagnostics;
-package-specific configuration issues.
-For each selected section, state why it is relevant in one sentence.
+| Reference ID | Heading | Relevant pipeline model/outcome | Reason selected | Source location | Extract file |
 
-Do not concatenate the full contents of the selected sections into this file.
+Give one concise reason for each selection.
 
-### Step 8: verify extraction
-Report:
+Do not include the complete bibliography unless a particular citation is
+necessary to understand a selected requirement.
 
-original HTML size;
-cleaned substantive-text size;
-number of extracted sections;
-number of selected sections;
-percentage reduction;
-whether a source .qmd or .Rmd was found;
-any equations, tables or code blocks that could not be extracted reliably;
-whether content appears duplicated.
-Open and inspect at least:
+# Step 8: create selected extracts
 
-one model section;
-one warning/callout section;
-one section containing equations;
-one section containing R configuration code.
-Confirm that the extracted files remain intelligible.
+Create:
 
-Restrictions
-Do not change Spatial_bayesian_models.html.
-Do not change the targets pipeline.
-Do not install packages without asking.
-Do not run model fitting.
-Do not perform the substantive audit.
-Do not feed the complete HTML to TypeSafe AI.
-Do not create TypeSafe questions yet.
-Reuse existing project tools in accordance with Ponytail full mode.
+.ai-context/spatial-models/extracts/
 
-Return only:
+Create one Markdown extract per selected reference section.
 
-the extraction statistics;
-paths of generated files;
-extraction warnings;
-recommended reference IDs for the subsequent audit.
+Do not extract every section in the reference document.
+
+Each extract must contain:
+
+- reference ID;
+- original heading;
+- parent heading;
+- source file;
+- source line range or HTML anchor;
+- model family;
+- substantive methodological text relevant to the audit;
+- equations in readable source notation;
+- relevant tables;
+- relevant warning and note callouts;
+- relevant R configuration examples;
+- package and function names;
+- citations required to interpret the extracted requirement.
+
+Remove or exclude:
+
+- navigation;
+- table-of-contents markup;
+- JavaScript;
+- CSS;
+- fonts and embedded resources;
+- MathJax infrastructure;
+- copy buttons and tooltips;
+- decorative material;
+- unrelated examples;
+- the full bibliography;
+- unrelated session information;
+- duplicated rendered source;
+- unrelated model families.
+
+Do not paraphrase a requirement if paraphrasing could alter its statistical
+meaning. Preserve enough surrounding context to retain conditions and
+exceptions.
+
+Keep copied passages focused and as short as possible while preserving their
+meaning.
+
+# Step 9: create manifest
+
+Create:
+
+.ai-context/spatial-models/manifest.csv
+
+Use these columns:
+
+- reference_id
+- parent_section
+- section_number
+- heading
+- source_file
+- source_start_line
+- source_end_line
+- html_anchor
+- extract_file
+- model_family
+- software_packages
+- main_topics
+- warning_count
+- equation_present
+- configuration_example_present
+- selected_for_model
+- source_character_count
+- extracted_character_count
+- extraction_status
+
+# Step 10: record package context
+
+Create:
+
+.ai-context/spatial-models/PACKAGE_CONTEXT.md
+
+Use, in order:
+
+1. renv.lock;
+2. project dependency metadata;
+3. active R environment.
+
+Record only packages relevant to Sections 3 and 7:
+
+- package name;
+- available version evidence;
+- functions used;
+- source of the version information;
+- disagreement between renv.lock and active environment.
+
+Do not include the complete sessionInfo() output.
+Do not install, update or restore packages.
+Do not yet determine whether a function is deprecated.
+
+# Step 11: verify extraction
+
+Verify at least:
+
+1. one selected model section;
+2. one section containing an equation;
+3. one warning or callout;
+4. one R configuration example;
+5. one section relevant to Section 3-to-7 uncertainty propagation.
+
+Check that:
+
+- equations remain readable;
+- code is not duplicated;
+- warnings retain their conditions;
+- source locations are recoverable;
+- extracts do not silently change model terminology;
+- selected extracts correspond to PIPELINE_MAP.md;
+- no complete HTML file has been copied into context artifacts.
+
+Calculate:
+
+- original reference size;
+- selected source size;
+- total extracted size;
+- number of indexed sections;
+- number of selected sections;
+- number of created extracts;
+- approximate character reduction;
+- missing or failed extractions.
+
+# Step 12: write completion record
+
+Create:
+
+.ai-context/spatial-models/PRE_AUDIT_STATUS.md
+
+Record:
+
+- preprocessing date and time;
+- selected primary reference;
+- whether QMD/Rmd-to-HTML provenance was established;
+- generated files;
+- Section 3 models identified;
+- Section 7 outcomes identified;
+- selected reference IDs;
+- extraction statistics;
+- package-version evidence status;
+- warnings and unresolved issues;
+- whether the project is ready for the audit.
+
+# Restrictions
+
+- Do not modify source files.
+- Do not modify pipeline files.
+- Do not modify renv.lock.
+- Do not modify the targets store.
+- Do not run models.
+- Do not run the pipeline.
+- Do not install packages.
+- Do not use TypeSafe.
+- Do not perform the statistical audit.
+- Do not create findings about model correctness.
+- Do not search outside the current project root.
+- Do not load the complete HTML into conversational context.
+
+# Chat response
+
+After writing the files, return only:
+
+- selected primary reference;
+- whether source provenance was established;
+- files created or reused;
+- three Section 3 models identified;
+- three Section 7 outcomes identified;
+- number of selected reference extracts;
+- approximate character reduction;
+- missing files;
+- unresolved extraction issues;
+- whether the project is ready for Prompt 2.
+
+Do not reproduce the extracted reference content in chat.
 ````
