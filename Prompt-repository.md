@@ -159,14 +159,14 @@ Do not repeat findings from Steps 1–6. Synthesise only what the step-by-step v
 ````
 This is the task>
 
-Task: build a compact AI reference pack
+# Task: build a compact AI reference pack
 Prepare Spatial_bayesian_models.qmd for later comparison with Sections 3 and 7 of the targets pipeline.
 
 This is a preprocessing task only. Do not audit or modify the statistical models yet.
 
 The HTML is large and contains embedded Quarto resources. Do not repeatedly load the complete file into model context.
 
-Reference-source policy
+## Reference-source policy
 Use "Spatial_bayesian_models.qmd" as the primary statistical reference.
 
 Do not routinely read "Spatial_bayesian_models.html". The HTML is a rendered, self-contained output and contains substantial presentation infrastructure.
@@ -187,7 +187,7 @@ inspect the relevant QMD code chunk;
 do not silently assume either file is current.
 Use current documentation for the installed R package version to verify function signatures, defaults, deprecated arguments and prior parameterisations. The QMD remains the methodological reference, but it does not override current package behaviour.
 
-Step 1: prefer source
+### Step 1: prefer source
 Search the project for the source document used to generate:
 
 Spatial_bayesian_models.html
@@ -207,7 +207,7 @@ Do not confuse it with:
 
 The latter describes the pipeline; it is not necessarily the source of the Bayesian-model reference.
 
-Step 2: extract main content
+### Step 2: extract main content
 If no source document exists, parse Spatial_bayesian_models.html locally.
 
 Reuse installed packages or base R functionality. Do not install a new package unless no existing tool can perform reliable HTML parsing.
@@ -242,7 +242,7 @@ citations and external documentation links;
 HTML anchor IDs.
 Do not summarise substantive statistical content during extraction.
 
-Step 3: split by section
+### Step 3: split by section
 Split the cleaned content at level-2 headings, with level-1 headings retained as parent metadata.
 
 Create one Markdown file per substantive section.
@@ -265,7 +265,7 @@ Store the files under:
 
 Do not add this folder to the targets pipeline.
 
-Step 4: create manifest
+### Step 4: create manifest
 Create:
 
 .ai-context/spatial-models/manifest.csv
@@ -299,7 +299,7 @@ REF-PRIOR-SENSITIVITY
 REF-SOFTWARE-WORKFLOW
 Do not use an LLM to assign the first-pass section boundaries. Use document structure and anchor IDs.
 
-Step 5: create concise index
+### Step 5: create concise index
 Create:
 
 .ai-context/spatial-models/INDEX.md
@@ -318,7 +318,7 @@ Do not summarise every equation or paragraph.
 
 Keep INDEX.md below 5,000 words.
 
-Step 6: pipeline relevance map
+### Step 6: pipeline relevance map
 Inspect only enough of these files to identify the actual Section 3 and Section 7 model names and implementation locations:
 
 AGENTS.md
@@ -337,7 +337,7 @@ Do not validate the models yet.
 
 Do not inspect unrelated implementation files during this preprocessing task.
 
-Step 7: selected reference list
+### Step 7: selected reference list
 Create:
 
 .ai-context/spatial-models/SELECTED_REFERENCES.md
@@ -355,7 +355,7 @@ For each selected section, state why it is relevant in one sentence.
 
 Do not concatenate the full contents of the selected sections into this file.
 
-Step 8: verify extraction
+### Step 8: verify extraction
 Report:
 
 original HTML size;
