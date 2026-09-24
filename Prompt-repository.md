@@ -161,578 +161,523 @@ Do not repeat findings from Steps 1–6. Synthesise only what the step-by-step v
 
 # Task
 
-Prepare a compact, traceable reference pack for a later audit of Sections 3
-and 7 of the targets pipeline.
+Repair the existing pre-audit reference pack for the audit of pipeline
+Sections 3 and 7.
 
-This is a PRE-AUDIT preprocessing task only.
+This is a targeted repair task, not a complete rerun.
 
-Do not perform the substantive statistical audit.
-Do not classify model configurations as correct or incorrect.
-Do not modify the pipeline, model code, source documentation, renv.lock,
-data, or targets store.
-Do not run or refit models.
-Do not run tar_make() or any other target-building command.
+The previous pre-audit incorrectly declared the project ready despite:
 
-Work only inside the current project root. Do not search parent directories.
+1. missing:
+   .ai-context/spatial-models/PACKAGE_CONTEXT.md
 
-# Operating principles
+2. missing:
+   .ai-context/spatial-models/extracts/
+   and its selected reference Markdown files;
+
+3. an internal contradiction in PRE_AUDIT_STATUS.md: it declared readiness
+   while also saying that m1, m2 and m3 were unclear;
+
+4. failure to apply the clarification already present in AGENTS.md:
+
+   "its m1–m3 identify regression specifications, not Section 3 boundary
+   methods"
+
+Verify the current wording and location in AGENTS.md. The previous location
+was approximately line 50, but do not assume the line number remains fixed.
+
+# Operating rule
 
 Apply Ponytail full mode:
 
-- inspect the existing project before creating anything;
-- reuse existing source documents and project tools;
-- prefer deterministic extraction over AI summarisation;
-- prefer the QMD/Rmd source over rendered HTML;
-- create only artifacts required for the later audit;
-- do not install packages or create unnecessary abstractions;
-- do not sacrifice traceability, validation or error handling.
+- inspect existing artifacts first;
+- preserve artifacts that are correct and current;
+- repair only missing, stale or contradictory content;
+- do not rebuild the complete reference pack;
+- do not repeat completed extraction work unnecessarily;
+- do not install dependencies;
+- do not perform the substantive model audit;
+- stop before claiming readiness unless every readiness condition is
+  physically verified.
 
-This task may write only under:
+Work only inside the current project root. Do not search parent directories.
 
-.ai-context/spatial-models/
+# Restrictions
 
-# TypeSafe policy
+Do not:
 
-Do not use TypeSafe AI during this pre-audit task.
+- modify AGENTS.md;
+- modify README files;
+- modify the Technical Synthesis QMD;
+- modify _targets.R;
+- modify pipeline scripts;
+- modify the Bayesian reference QMD/Rmd or HTML;
+- modify renv.lock;
+- modify data or the targets store;
+- run tar_make();
+- fit or refit models;
+- use TypeSafe AI;
+- perform model-validity judgments.
 
-Reference discovery, heading extraction, file selection and pipeline mapping
-should be performed deterministically from project structure and source files.
-TypeSafe is reserved for optional atomic verification during the later audit.
-
-# Step 1: identify project files
-
-Locate, without searching above the project root:
-
-- AGENTS.md;
-- README.md, README.qmd, README.Rmd or README.m;
-- "Spatial Social Boundaries PhD Pipeline: Technical Synthesis.qmd";
-- _targets.R;
-- scripts and functions directly used by Sections 3 and 7;
-- Spatial_bayesian_models.qmd or the equivalent source QMD/Rmd;
-- Spatial_bayesian_models.html;
-- renv.lock, if present.
-
-Do not assume a file exists merely because it was named in the prompt.
-
-Record exact paths and missing files.
-
-# Step 2: determine reference provenance
-
-Determine whether a QMD or Rmd file is the source of
-Spatial_bayesian_models.html.
-
-Compare, where available:
-
-- document title;
-- author;
-- render date;
-- heading hierarchy;
-- HTML metadata;
-- source references embedded in the HTML;
-- file modification times;
-- distinctive section anchors.
-
-Use this reference hierarchy:
-
-1. Current QMD/Rmd source that generated the HTML.
-2. Extracts produced from that source.
-3. Spatial_bayesian_models.html only for:
-   - content generated during rendering;
-   - equations, tables, code output or callouts absent from source;
-   - ambiguous extraction;
-   - suspected source/render discrepancies.
-4. Current installed-package documentation for function signatures, defaults,
-   parameterisations and deprecations during the later audit.
-
-Do not treat the HTML as the primary reference when its current source QMD/Rmd
-is available.
-
-If provenance cannot be established, record that limitation without guessing.
-
-# Step 3: choose output directory
-
-Use this stable output directory:
+This task may write only inside:
 
 .ai-context/spatial-models/
 
-If it does not exist, create it.
+# Step 1: inspect existing artifacts
 
-If generated pre-audit files already exist:
+Inspect the existing contents of:
 
-1. inspect whether they correspond to the current reference source and current
-   pipeline;
-2. if they are current and complete, reuse them;
-3. if they are stale, move only the previously generated files to:
+.ai-context/spatial-models/
 
-   .ai-context/spatial-models/archive/YYYYMMDD-HHMMSS/
+Check, at minimum:
 
-4. regenerate the stable files in .ai-context/spatial-models/.
+- SOURCE_STATUS.md
+- PRE_AUDIT_STATUS.md
+- PIPELINE_MAP.md
+- INDEX.md
+- SELECTED_REFERENCES.md
+- manifest.csv
+- PACKAGE_CONTEXT.md
+- extracts/
 
-Do not move or overwrite original project documentation or pipeline files.
+For each expected artifact, record:
 
-# Step 4: create source status
+- exists;
+- non-empty;
+- readable;
+- internally consistent;
+- current relative to its source;
+- requires repair.
 
-Create:
+Do not regenerate an artifact merely because it exists in a different format.
+Repair only where the current artifact cannot support the audit.
 
-.ai-context/spatial-models/SOURCE_STATUS.md
+# Step 2: correct model interpretation
+
+Read the relevant passage in AGENTS.md and verify the statement that m1–m3
+identify regression specifications rather than Section 3 boundary methods.
+
+Apply this distinction consistently:
+
+- Section 3 model 1–3 must refer to the three actual boundary-detection
+  methods identified from the pipeline target graph, implementation files and
+  project documentation.
+
+- Section 7 m1–m3 may refer to regression specifications or model variants.
+
+- Never infer the three Section 3 boundary methods merely from labels m1, m2
+  and m3.
+
+- Do not rename actual targets or model specifications.
+
+Review PIPELINE_MAP.md, SELECTED_REFERENCES.md, manifest.csv and
+PRE_AUDIT_STATUS.md for incorrect uses of m1–m3.
+
+Correct only affected rows or passages.
+
+For each Section 3 method, PIPELINE_MAP.md must contain:
+
+- actual method name;
+- target name;
+- implementation function;
+- source file;
+- direct inputs;
+- boundary output;
+- relevant reference IDs.
+
+For each Section 7 outcome, it must distinguish:
+
+- outcome type;
+- regression specification or variant;
+- target name;
+- implementation function;
+- Section 3 boundary input;
+- controls;
+- relevant reference IDs.
+
+If the three actual Section 3 methods still cannot be identified, do not
+guess and do not declare readiness.
+
+# Step 3: create PACKAGE_CONTEXT.md
+
+If PACKAGE_CONTEXT.md is missing, empty or incomplete, create or repair:
+
+.ai-context/spatial-models/PACKAGE_CONTEXT.md
+
+Record only packages and functions relevant to Sections 3 and 7.
+
+Determine version evidence in this order:
+
+1. renv.lock;
+2. DESCRIPTION or other project dependency metadata;
+3. active R environment.
+
+For each relevant package, record:
+
+| Package | Function(s) used | renv.lock version | Active version | Evidence source | Version conflict | Verification status |
+
+Include:
+
+- model-fitting packages;
+- spatial-neighbour and adjacency packages;
+- posterior-processing packages;
+- packages used for model diagnostics;
+- packages involved in Section 3-to-7 data transfer.
 
 Record:
 
-- project root;
-- exact reference QMD/Rmd path;
-- exact rendered HTML path;
-- reference source selected;
-- evidence linking source and HTML;
-- modification dates;
-- whether source and HTML appear synchronized;
-- discrepancies;
-- missing context files;
-- operating-system and R version;
-- renv.lock availability;
-- preprocessing limitations.
+- R version actually detected;
+- operating system actually detected;
+- whether the expected R 4.5.2 environment is active;
+- disagreements between renv.lock and the active library;
+- unavailable version evidence.
 
-Keep this factual. Do not audit model validity.
+Do not:
 
-# Step 5: map pipeline implementation
+- install packages;
+- update packages;
+- restore renv;
+- load every package unnecessarily;
+- print or store the complete sessionInfo();
+- determine deprecation status during this repair task.
 
-Read these files first:
+The later audit will verify function deprecations against documentation.
 
-1. AGENTS.md
-2. the actual README file found
-3. "Spatial Social Boundaries PhD Pipeline: Technical Synthesis.qmd"
-4. _targets.R
+# Step 4: create selected extracts
 
-Then inspect only the scripts, functions and configuration objects required to
-identify the implementation of Sections 3 and 7.
-
-Identify:
-
-- the three Section 3 boundary-detection model types;
-- their target names;
-- their implementation scripts and functions;
-- their direct inputs and outputs;
-- the three Section 7 outcome types;
-- their target names;
-- their implementation scripts and functions;
-- the Section 3 outputs used by Section 7;
-- shared adjacency, weights, prior, control and configuration objects.
-
-Create:
-
-.ai-context/spatial-models/PIPELINE_MAP.md
-
-Use this table:
-
-| Pipeline section | Model/outcome | Target | Function | Source file | Direct inputs | Outputs | Reference search terms | Candidate reference IDs |
-
-Also include a compact dependency path for each model.
-
-Do not judge whether the implementation is correct.
-
-# Step 6: create reference index
-
-Extract the heading hierarchy from the selected source QMD/Rmd.
-
-Use HTML headings and anchors only when:
-
-- no source QMD/Rmd is available;
-- an HTML-only generated section is relevant;
-- an anchor must be mapped to source content.
-
-Create:
-
-.ai-context/spatial-models/INDEX.md
-
-For each potentially relevant section, record:
-
-- stable reference ID;
-- section number;
-- heading;
-- parent heading;
-- source file;
-- source line range, when reliable;
-- HTML anchor, when available;
-- model family;
-- software packages mentioned;
-- topics covered;
-- whether it contains equations;
-- whether it contains configuration code;
-- whether it contains warnings or known issues.
-
-Use stable IDs such as:
-
-- REF-CAR-PROPER
-- REF-LEROUX
-- REF-BYM2
-- REF-CAR-DISSIMILARITY
-- REF-LOCAL-ADAPTIVE
-- REF-WOMBLING-GUIDANCE
-- REF-MULTIVARIATE-BOUNDARIES
-- REF-MODEL-EVALUATION
-- REF-SPATIAL-CONFOUNDING
-- REF-PRIOR-SENSITIVITY
-- REF-COMPUTATION
-- REF-SOFTWARE-WORKFLOW
-- REF-TWO-STAGE-UNCERTAINTY
-
-Create IDs from actual content. Do not create an ID for a topic that is absent.
-
-Do not copy the full reference text into INDEX.md.
-
-# Step 7: select relevant reference sections
-
-Using PIPELINE_MAP.md and INDEX.md, select only sections relevant to:
-
-- each of the three Section 3 models;
-- each of the three Section 7 outcome models;
-- boundary-value construction;
-- adjacency and spatial weights;
-- priors and hyperpriors;
-- model fitting and diagnostics;
-- spatial confounding;
-- prior sensitivity;
-- two-stage modelling;
-- generated regressors;
-- uncertainty propagation from Section 3 to Section 7;
-- software configuration and known issues.
-
-Create:
-
-.ai-context/spatial-models/SELECTED_REFERENCES.md
-
-Use this table:
-
-| Reference ID | Heading | Relevant pipeline model/outcome | Reason selected | Source location | Extract file |
-
-Give one concise reason for each selection.
-
-Do not include the complete bibliography unless a particular citation is
-necessary to understand a selected requirement.
-
-# Step 8: create selected extracts
-
-Create:
+If the extracts directory is missing, create:
 
 .ai-context/spatial-models/extracts/
 
-Create one Markdown extract per selected reference section.
+Read SELECTED_REFERENCES.md and manifest.csv.
 
-Do not extract every section in the reference document.
+For every selected reference ID needed by the identified Section 3 methods,
+Section 7 outcomes or cross-stage checks, verify that a corresponding
+Markdown extract physically exists.
+
+Create only missing or invalid extracts.
+
+Prefer the reference QMD/Rmd identified in SOURCE_STATUS.md.
+
+Use the HTML only when:
+
+- the relevant material is generated during rendering;
+- the source is missing or incomplete;
+- an equation, table, callout or output cannot be recovered reliably;
+- an extracted passage requires verification.
 
 Each extract must contain:
 
 - reference ID;
-- original heading;
+- heading;
 - parent heading;
-- source file;
-- source line range or HTML anchor;
-- model family;
-- substantive methodological text relevant to the audit;
-- equations in readable source notation;
+- primary source path;
+- reliable source line range, when available;
+- HTML anchor, when applicable;
+- relevant methodological text;
+- conditions and exceptions;
+- readable equations;
 - relevant tables;
-- relevant warning and note callouts;
+- relevant warning or note callouts;
 - relevant R configuration examples;
 - package and function names;
-- citations required to interpret the extracted requirement.
+- citations needed to interpret the requirement.
 
-Remove or exclude:
+Exclude:
 
 - navigation;
-- table-of-contents markup;
 - JavaScript;
 - CSS;
-- fonts and embedded resources;
+- embedded fonts;
 - MathJax infrastructure;
-- copy buttons and tooltips;
 - decorative material;
-- unrelated examples;
-- the full bibliography;
-- unrelated session information;
-- duplicated rendered source;
-- unrelated model families.
+- unrelated model families;
+- full bibliography;
+- complete session information;
+- duplicated rendered source.
 
-Do not paraphrase a requirement if paraphrasing could alter its statistical
-meaning. Preserve enough surrounding context to retain conditions and
-exceptions.
+Do not summarise away qualifications or exceptions.
 
-Keep copied passages focused and as short as possible while preserving their
-meaning.
+Do not create extracts for reference sections that are not selected.
 
-# Step 9: create manifest
+# Step 5: reconcile metadata
 
-Create:
+After creating the missing extracts:
 
-.ai-context/spatial-models/manifest.csv
+1. update SELECTED_REFERENCES.md only where extract paths or model mappings
+   were missing or wrong;
 
-Use these columns:
+2. update manifest.csv only for rows affected by the repair;
 
-- reference_id
-- parent_section
-- section_number
-- heading
-- source_file
-- source_start_line
-- source_end_line
-- html_anchor
-- extract_file
-- model_family
-- software_packages
-- main_topics
-- warning_count
-- equation_present
-- configuration_example_present
-- selected_for_model
-- source_character_count
-- extracted_character_count
-- extraction_status
+3. verify that every selected reference ID has:
+   - one valid manifest row;
+   - one valid SELECTED_REFERENCES.md entry;
+   - one existing, non-empty and readable extract file;
 
-# Step 10: record package context
+4. verify that every Section 3 method and Section 7 outcome has at least one
+   relevant selected reference, or is explicitly marked as lacking a suitable
+   reference.
 
-Create:
+Do not rewrite unaffected rows.
 
-.ai-context/spatial-models/PACKAGE_CONTEXT.md
+# Step 6: strict readiness gate
 
-Use, in order:
+Recompute readiness from physical evidence. Do not trust the previous
+self-declared status.
 
-1. renv.lock;
-2. project dependency metadata;
-3. active R environment.
+The project is READY FOR AUDIT only if every condition below is true:
 
-Record only packages relevant to Sections 3 and 7:
+- SOURCE_STATUS.md exists, is readable and identifies the primary reference;
+- PIPELINE_MAP.md exists and identifies the three actual Section 3 boundary
+  methods;
+- PIPELINE_MAP.md identifies the three Section 7 outcome types separately
+  from their regression specifications;
+- m1–m3 are not misidentified as Section 3 boundary methods;
+- INDEX.md exists and is non-empty;
+- SELECTED_REFERENCES.md exists and is non-empty;
+- manifest.csv exists, is readable and contains the selected reference IDs;
+- PACKAGE_CONTEXT.md exists, is non-empty and contains relevant package
+  version evidence;
+- extracts/ exists;
+- every selected reference has a corresponding non-empty, readable Markdown
+  extract;
+- the Section 3-to-7 boundary-value path is identified sufficiently to begin
+  the audit;
+- no unresolved prerequisite would prevent inspection of any required model;
+- status statements do not contradict the detailed limitations.
 
-- package name;
-- available version evidence;
-- functions used;
-- source of the version information;
-- disagreement between renv.lock and active environment.
+Readiness is binary:
 
-Do not include the complete sessionInfo() output.
-Do not install, update or restore packages.
-Do not yet determine whether a function is deprecated.
+- READY FOR AUDIT
+- NOT READY FOR AUDIT
 
-# Step 11: verify extraction
+Do not use labels such as "mostly ready", "ready with critical prerequisites"
+or "ready except for".
 
-Verify at least:
+Warnings that do not prevent inspection may coexist with READY.
 
-1. one selected model section;
-2. one section containing an equation;
-3. one warning or callout;
-4. one R configuration example;
-5. one section relevant to Section 3-to-7 uncertainty propagation.
+A missing critical artifact, unidentified required model, contradictory status
+or unusable extract requires NOT READY.
 
-Check that:
+# Step 7: repair PRE_AUDIT_STATUS.md
 
-- equations remain readable;
-- code is not duplicated;
-- warnings retain their conditions;
-- source locations are recoverable;
-- extracts do not silently change model terminology;
-- selected extracts correspond to PIPELINE_MAP.md;
-- no complete HTML file has been copied into context artifacts.
-
-Calculate:
-
-- original reference size;
-- selected source size;
-- total extracted size;
-- number of indexed sections;
-- number of selected sections;
-- number of created extracts;
-- approximate character reduction;
-- missing or failed extractions.
-
-# Step 12: write completion record
-
-Create:
+Update:
 
 .ai-context/spatial-models/PRE_AUDIT_STATUS.md
 
-Record:
+Include:
 
-- preprocessing date and time;
-- selected primary reference;
-- whether QMD/Rmd-to-HTML provenance was established;
-- generated files;
-- Section 3 models identified;
-- Section 7 outcomes identified;
-- selected reference IDs;
-- extraction statistics;
-- package-version evidence status;
-- warnings and unresolved issues;
-- whether the project is ready for the audit.
+## Status
 
-# Restrictions
+Exactly one of:
 
-- Do not modify source files.
-- Do not modify pipeline files.
-- Do not modify renv.lock.
-- Do not modify the targets store.
-- Do not run models.
-- Do not run the pipeline.
-- Do not install packages.
-- Do not use TypeSafe.
-- Do not perform the statistical audit.
-- Do not create findings about model correctness.
-- Do not search outside the current project root.
-- Do not load the complete HTML into conversational context.
+READY FOR AUDIT
+
+or:
+
+NOT READY FOR AUDIT
+
+## Readiness checklist
+
+| Requirement | Status | Evidence path | Notes |
+
+Use only:
+
+- PASS
+- FAIL
+- NOT APPLICABLE
+
+## Model interpretation
+
+State explicitly:
+
+- the actual three Section 3 boundary methods;
+- the actual three Section 7 outcomes;
+- the meaning of m1–m3;
+- the AGENTS.md evidence location.
+
+## Repairs performed
+
+List only files created or changed in this repair run.
+
+## Remaining blockers
+
+List every failed readiness requirement.
+
+If there are no blockers, write:
+
+None.
+
+Do not declare READY when Remaining blockers contains an unresolved
+prerequisite.
+
+# Step 8: disk verification
+
+Before reporting completion, verify physically on disk that:
+
+- PACKAGE_CONTEXT.md exists, is non-empty and readable;
+- extracts/ exists;
+- every expected selected extract exists, is non-empty and readable;
+- PIPELINE_MAP.md uses the corrected interpretation of m1–m3;
+- PRE_AUDIT_STATUS.md contains only one readiness verdict;
+- its verdict agrees with every checklist row;
+- a READY verdict has no remaining blockers.
+
+If any verification fails:
+
+- set status to NOT READY FOR AUDIT;
+- record the exact failure;
+- do not claim that the project is ready.
 
 # Chat response
 
-After writing the files, return only:
+Return only:
 
-- selected primary reference;
-- whether source provenance was established;
-- files created or reused;
-- three Section 3 models identified;
+- final readiness verdict;
+- files inspected;
+- files created;
+- files modified;
+- three Section 3 boundary methods identified;
 - three Section 7 outcomes identified;
-- number of selected reference extracts;
-- approximate character reduction;
-- missing files;
-- unresolved extraction issues;
-- whether the project is ready for Prompt 2.
+- confirmed meaning of m1–m3;
+- PACKAGE_CONTEXT.md verification result;
+- number of selected extracts expected;
+- number of selected extracts verified;
+- remaining blockers.
 
-Do not reproduce the extracted reference content in chat.
+Do not reproduce extracted content in chat.
+Do not claim readiness unless all disk checks pass.
 ````
 
 ## Audit section 3 and section 7, and their dependencies prompt [ONLY after previous prompt, in different chat window]
 ````
+/ponytail full
+
 # Task
 
-Audit Sections 3 and 7 of the targets pipeline using the compact reference
-pack created by the pre-audit task.
+Audit Sections 3 and 7 of the targets pipeline using the repaired compact
+reference pack.
 
 This is a read-only statistical, implementation and data-flow audit.
 
-Do not modify pipeline code, model code, configuration files, source
-documentation, renv.lock, data or the targets store.
-Do not run or refit models.
+Do not modify pipeline code, model code, source documentation, configuration,
+renv.lock, data or the targets store.
 Do not run tar_make().
+Do not fit or refit models.
+Work only inside the current project root.
 
-Work only inside the current project root. Do not search parent directories.
+# Hard pre-audit gate
+
+Before creating an audit output directory or beginning substantive analysis,
+independently inspect the pre-audit artifacts on disk.
+
+Do not accept a self-declared READY status as sufficient evidence.
+
+Verify:
+
+1. .ai-context/spatial-models/SOURCE_STATUS.md exists and is non-empty.
+2. .ai-context/spatial-models/PRE_AUDIT_STATUS.md exists and is non-empty.
+3. .ai-context/spatial-models/PIPELINE_MAP.md exists and is non-empty.
+4. .ai-context/spatial-models/INDEX.md exists and is non-empty.
+5. .ai-context/spatial-models/SELECTED_REFERENCES.md exists and is non-empty.
+6. .ai-context/spatial-models/manifest.csv exists and is readable.
+7. .ai-context/spatial-models/PACKAGE_CONTEXT.md exists, is non-empty and
+   contains relevant package-version evidence.
+8. .ai-context/spatial-models/extracts/ exists.
+9. Every selected reference ID has a corresponding non-empty, readable
+   Markdown extract.
+10. The three actual Section 3 boundary methods are identified by name,
+    target, function and source file.
+11. The three Section 7 outcome types are identified separately from their
+    regression specifications.
+12. The Section 3-to-7 boundary-value path can be traced.
+13. PRE_AUDIT_STATUS.md contains no failed readiness requirement.
+14. PRE_AUDIT_STATUS.md contains no remaining blocker while declaring READY.
+15. Its readiness verdict agrees with physical files and their contents.
+
+# m1–m3 semantic guard
+
+Verify the relevant statement in AGENTS.md:
+
+"its m1–m3 identify regression specifications, not Section 3 boundary
+methods"
+
+The previous location was approximately line 50. Verify the current location.
+
+Do not interpret m1, m2 and m3 as the three Section 3 boundary-detection
+methods unless separate implementation evidence explicitly establishes that
+meaning.
+
+If PIPELINE_MAP.md or PRE_AUDIT_STATUS.md still makes that error, the
+pre-audit gate fails.
+
+# Gate failure behaviour
+
+If any hard-gate requirement fails:
+
+- stop before the substantive audit;
+- do not repair or rebuild the pre-audit pack;
+- do not create intermediate model findings;
+- do not create spatial-model-audit.md;
+- do not claim readiness;
+- report the exact failed checks and their evidence paths;
+- instruct the user to rerun the targeted pre-audit repair prompt.
+
+A status file saying READY does not override a failed physical check.
+
+If the gate passes, continue.
 
 # Audit scope
 
 Audit:
 
-1. Section 3:
-   the three model types used for boundary detection.
-
-2. Section 7:
-   the models linking three outcome types to boundary values produced by
-   Section 3, including controls.
-
-3. Section 3 -> Section 7:
-   the complete transfer, transformation, alignment and uncertainty
-   propagation of boundary estimates.
+1. the three actual Section 3 boundary-detection methods;
+2. the Section 7 models linking three outcome types to Section 3 boundary
+   values, including controls;
+3. the complete Section 3-to-7 transfer, transformation, geographic
+   alignment and uncertainty propagation.
 
 Identify:
 
-- implementation gaps;
-- contradictions between documentation and implementation;
-- potentially invalid model configurations;
+- gaps;
+- contradictions;
+- configuration problems;
 - undocumented design decisions;
 - data-flow errors;
-- missing or inadequate diagnostics;
+- missing diagnostics;
 - loss of posterior uncertainty;
-- reproducibility problems;
+- reproducibility issues;
 - deprecated or version-incompatible functions and arguments.
 
-Ignore unrelated pipeline sections except where they directly provide an
-input, transformation, control, adjacency object, configuration or output
-used by Sections 3 or 7.
-
-# Ponytail requirements
-
-Apply Ponytail full mode to the audit and proposed corrections:
-
-- trace the existing implementation before judging it;
-- reuse existing project structures;
-- do not propose new abstractions or dependencies unnecessarily;
-- recommend the smallest defensible correction;
-- preserve statistical validation, diagnostics, error handling and
-  reproducibility.
-
-Ponytail minimises proposed implementation changes. It must not reduce the
-depth of evidence inspection.
-
-# Pre-audit gate
-
-Before beginning, verify that these files exist:
-
-1. .ai-context/spatial-models/SOURCE_STATUS.md
-2. .ai-context/spatial-models/PRE_AUDIT_STATUS.md
-3. .ai-context/spatial-models/PIPELINE_MAP.md
-4. .ai-context/spatial-models/INDEX.md
-5. .ai-context/spatial-models/SELECTED_REFERENCES.md
-6. .ai-context/spatial-models/manifest.csv
-7. .ai-context/spatial-models/PACKAGE_CONTEXT.md
-8. selected files under .ai-context/spatial-models/extracts/
-
-Also verify that PRE_AUDIT_STATUS.md states whether the project is ready.
-
-If required artifacts are missing, stale, or do not cover all three Section 3
-models and all three Section 7 outcomes:
-
-- do not silently rebuild the complete reference pack;
-- stop before the substantive audit;
-- report exactly which pre-audit artifacts must be regenerated.
-
-# Initial context
-
-Read these files first:
-
-1. AGENTS.md
-2. the actual README identified during pre-audit
-3. "Spatial Social Boundaries PhD Pipeline: Technical Synthesis.qmd"
-4. _targets.R
-5. .ai-context/spatial-models/SOURCE_STATUS.md
-6. .ai-context/spatial-models/PIPELINE_MAP.md
-7. .ai-context/spatial-models/INDEX.md
-8. .ai-context/spatial-models/SELECTED_REFERENCES.md
-9. .ai-context/spatial-models/PACKAGE_CONTEXT.md
-
-For each model, open only:
-
-- its implementing script and direct dependencies;
-- its selected reference extracts;
-- relevant package documentation.
-
-Do not load every implementation script or reference extract simultaneously.
+Ignore unrelated pipeline sections unless they directly supply an input,
+control, transformation, adjacency object, configuration or output used in
+Sections 3 or 7.
 
 # Reference hierarchy
 
-Use sources in this order:
+Use:
 
-1. Current source QMD/Rmd identified in SOURCE_STATUS.md.
-2. Selected extracts under .ai-context/spatial-models/extracts/.
-3. Spatial_bayesian_models.html only when:
-   - generated output is absent from source;
-   - extraction is ambiguous;
-   - an equation, table, warning or callout needs verification;
-   - a source/render discrepancy is suspected.
-4. Current documentation applicable to the installed R package version for:
-   - function signatures;
-   - defaults;
-   - prior parameterisations;
-   - fitting controls;
-   - deprecated functions or arguments.
+1. the current reference QMD/Rmd identified in SOURCE_STATUS.md;
+2. selected Markdown extracts;
+3. Spatial_bayesian_models.html only to verify ambiguous, generated or
+   disputed content;
+4. documentation applicable to the installed package version for function
+   signatures, defaults, parameterisations and deprecations.
 
 Do not load the complete HTML into context.
 
-When sources disagree:
+For each model, open only:
 
-- report the disagreement;
-- identify the competing sources;
-- determine whether they address the same model and conditions;
-- do not silently choose one;
-- distinguish a stale document from a substantive methodological
-  contradiction.
+- its implementation files and direct dependencies;
+- its selected reference extracts;
+- relevant package documentation.
+
+When sources disagree, report the disagreement rather than silently selecting
+one.
 
 # Output directory
 
-All audit deliverables MUST be physically written to disk inside OUTPUT_DIR using file-writing tools; returning content only in chat does not satisfy this task.
-
-Determine OUTPUT_DIR once at the beginning.
+After the hard pre-audit gate passes, determine OUTPUT_DIR once.
 
 If this file does not exist:
 
@@ -742,87 +687,42 @@ use:
 
 audit/
 
-If an earlier audit already exists, use:
+Otherwise use:
 
 audit/run-YYYYMMDD-HHMMSS/
 
-Write every intermediate and final output from this run into the same
-OUTPUT_DIR.
+Create OUTPUT_DIR if necessary.
+
+All audit deliverables MUST be physically written to disk inside OUTPUT_DIR
+using file-writing tools. Returning content only in chat does not satisfy this
+task.
 
 Do not overwrite an earlier audit.
 
-Create:
+Create and update:
 
 OUTPUT_DIR/audit-progress.md
 
-Update it after every completed model pass with:
+after every completed audit pass.
 
-- pass completed;
-- models remaining;
-- files written;
-- unresolved dependencies;
-- next required step.
+# Audit sequence
 
-# Phase 1: implementation inventory
+Audit one unit at a time:
 
-Before evaluating model validity:
-
-1. Confirm all Section 3 and Section 7 targets.
-2. Trace their direct dependencies through _targets.R.
-3. Identify implementing scripts, functions and configuration objects.
-4. Trace:
-
-   source data
-   -> preprocessing
-   -> Section 3 model
-   -> boundary output
-   -> transformation or aggregation
-   -> Section 7 predictor
-   -> Section 7 model
-   -> diagnostics and output
-
-Record for each model:
-
-- response variable;
-- observational unit;
-- likelihood;
-- link function;
-- offset, denominator or exposure;
-- predictors;
-- controls;
-- transformations and standardisation;
-- spatial effects;
-- non-spatial and hierarchical effects;
-- adjacency or weights object;
-- priors and hyperpriors;
-- fitting package and function;
-- fitting controls;
-- diagnostic thresholds;
-- saved objects;
-- downstream targets.
-
-Verify implementation rather than relying only on documentation.
-
-# Phase 2: model-by-model audit
-
-Audit in this order:
-
-1. Section 3 model 1.
-2. Section 3 model 2.
-3. Section 3 model 3.
+1. Section 3 boundary method 1.
+2. Section 3 boundary method 2.
+3. Section 3 boundary method 3.
 4. Section 7 outcome 1.
 5. Section 7 outcome 2.
 6. Section 7 outcome 3.
 7. Section 3-to-7 data flow.
 
-After each pass:
+Use the actual model and outcome names in report headings.
 
-- write the intermediate audit file;
-- update audit-progress.md;
-- release unrelated source material from working context;
-- open only the evidence needed for the next pass.
+The labels S3-M1, S3-M2 and S3-M3 may be used as finding-ID namespaces, but
+they do not imply that pipeline variables named m1–m3 are boundary methods.
 
-Use these intermediate filenames:
+After each pass, write:
 
 - findings-S3-M1.md
 - findings-S3-M2.md
@@ -832,81 +732,67 @@ Use these intermediate filenames:
 - findings-S7-O3.md
 - findings-section-3-to-7-flow.md
 
-Each intermediate file must contain:
-
-- model identity;
-- target, function and source location;
-- reference sections inspected;
-- configuration comparison;
-- findings;
-- agreements;
-- unverifiable checks;
-- evidence locations.
+Each intermediate file must identify the actual method or outcome name.
 
 # Section 3 checks
 
-For each boundary-detection model, check:
+For each boundary method, examine:
 
-1. Response definition, unit and scale.
-2. Likelihood and link function.
-3. Exposure, denominator or offset.
-4. Fixed effects and transformations.
-5. Structured spatial effects.
-6. Unstructured or hierarchical effects.
-7. Adjacency and neighbourhood definitions.
-8. Symmetry and standardisation of spatial weights.
-9. Islands and disconnected components.
-10. Identifiability and sum-to-zero constraints.
-11. Prior distributions and exact parameterisations.
-12. Scaling of structured effects.
-13. Initialisation and fitting controls.
-14. Chains, iterations, warm-up and thinning, where applicable.
-15. adapt_delta, max_treedepth or equivalents, where applicable.
-16. Seeds and reproducibility.
-17. Rhat, ESS, divergences and treedepth, where applicable.
-18. Approximation-specific diagnostics for non-MCMC methods.
-19. Posterior predictive checks.
-20. Boundary-value construction.
-21. Boundary direction and sign.
-22. Preservation of boundary magnitude and uncertainty.
-23. Reference warnings and known failure modes.
+- response definition, unit and scale;
+- likelihood and link;
+- denominator, exposure or offset;
+- fixed effects and transformations;
+- structured and unstructured spatial effects;
+- adjacency and neighbourhood definitions;
+- weight symmetry and standardisation;
+- islands and disconnected components;
+- identifiability constraints;
+- priors and exact parameterisations;
+- scaling of spatial effects;
+- fitting controls and reproducibility;
+- method-appropriate diagnostics;
+- posterior predictive checks where applicable;
+- boundary-value construction;
+- boundary sign, direction and magnitude;
+- preservation of uncertainty;
+- relevant reference warnings and known failure modes.
 
-Mark a check "Not applicable" when it does not apply and explain why.
+Mark irrelevant checks Not applicable and explain why.
 
-Do not require MCMC diagnostics from a non-MCMC estimator.
+Do not require MCMC diagnostics for non-MCMC estimators.
 
 # Section 7 checks
 
-For each outcome model, check:
+For each outcome model, examine:
 
-1. Outcome definition, coding, unit and transformation.
-2. Likelihood and link.
-3. Exposure, denominator or offset.
-4. Boundary predictor definition.
-5. Controls documented.
-6. Controls implemented.
-7. Control transformations, centring and reference categories.
-8. Missing-data handling.
-9. Non-linearity and interactions.
-10. Multicollinearity.
-11. Spatial confounding.
-12. Residual spatial autocorrelation.
-13. Random effects and hierarchy.
-14. Priors and model-family compatibility.
-15. Geographic and temporal alignment.
-16. Diagnostics and posterior predictive checks.
-17. Model comparison.
-18. Seeds and reproducibility.
-19. Leakage or circularity.
-20. Reference warnings and known failure modes.
+- outcome definition, coding, unit and transformation;
+- likelihood and link;
+- denominator, exposure or offset;
+- boundary predictor definition;
+- documented and implemented controls;
+- transformations, centring and reference categories;
+- missing-data handling;
+- non-linearity and interactions;
+- multicollinearity;
+- spatial confounding;
+- residual spatial autocorrelation;
+- random effects and hierarchy;
+- priors;
+- geographic and temporal alignment;
+- diagnostics and model comparison;
+- reproducibility;
+- leakage or circularity;
+- reference warnings and known failure modes.
+
+Distinguish the three outcome types from m1–m3 regression specifications.
 
 # Cross-stage checks
 
-For every Section 3 boundary value used by Section 7, trace:
+For every boundary predictor, trace:
 
 Section 3 target
 -> saved object
--> posterior summary or draws
+-> posterior draws or summary
 -> transformation
 -> aggregation or join
 -> Section 7 predictor
@@ -920,161 +806,78 @@ Determine whether Section 7 receives:
 - standard error or interval;
 - measurement-error specification;
 - point estimate only;
-- thresholded or classified boundary indicator.
+- thresholded or classified boundary value.
 
 Check for:
 
-- loss of Section 3 uncertainty;
+- lost uncertainty;
 - generated-regressor error;
-- edge-level values incorrectly joined to area-level observations;
-- duplicated or dropped observations;
+- incompatible edge-level and area-level units;
+- duplicated or dropped records;
 - incompatible identifiers;
-- geographic-unit mismatch;
-- temporal mismatch;
-- inconsistent sign or direction;
-- inconsistent scaling;
+- geographic or temporal mismatch;
+- inconsistent sign or scaling;
 - fitted values used where predictions are intended;
-- missing or stale targets;
-- undeclared target dependencies;
+- stale or undeclared targets;
 - inconsistent missing-data handling;
-- controls derived from overlapping information.
+- overlapping information in controls and boundary construction.
 
-Do not automatically classify point-estimate transfer as invalid. Compare it
-with the documented inferential design and report its likely consequences.
+Do not automatically classify point-estimate transfer as invalid. Evaluate it
+against the documented inferential design.
 
 # Package verification
 
 For every relevant model-fitting or spatial function:
 
-1. Identify the package and function.
-2. Determine the package version from:
-   - renv.lock;
-   - project metadata;
-   - active R environment.
-3. Identify disagreements between those sources.
-4. Consult documentation for the applicable version.
-5. Check whether the function or argument is deprecated.
-6. Check defaults used by the pipeline.
-7. Check the exact prior or parameterisation expected.
-8. Check whether reference guidance applies to that version.
+1. identify package and function;
+2. establish the applicable package version using PACKAGE_CONTEXT.md,
+   renv.lock and the active environment;
+3. investigate version conflicts;
+4. consult documentation applicable to that version;
+5. check deprecated functions and arguments;
+6. check defaults;
+7. check exact prior and parameterisation conventions.
 
-The target environment is Windows 11 and R 4.5.2, but verify the actual
-runtime rather than assuming it.
+The expected environment is Windows 11 and R 4.5.2, but verify the actual
+runtime.
 
-If the applicable package version cannot be established, mark version-specific
-claims Unverifiable.
+Do not install, restore, remove or update packages.
 
-Do not install, remove, restore or update packages.
+# Optional TypeSafe use
 
-# TypeSafe AI role
+Use TypeSafe only if it is already installed, securely configured and
+permitted by research-data governance.
 
-Use TypeSafe only if all of these conditions are met:
+If it is unavailable, continue without it and record:
 
-- the TypeSafe skill is already installed and available;
-- TYPESAFE_API_KEY is already configured securely;
-- the API is accessible without changing project dependencies;
-- sending the compact evidence does not violate research-data governance.
+TypeSafe verification not performed.
 
-If any condition is not met:
+TypeSafe may support atomic evidence classification and routing. It must not
+replace:
 
-- continue without TypeSafe;
-- record "TypeSafe verification not performed";
-- do not install, configure or troubleshoot TypeSafe.
-
-TypeSafe is an optional semantic verifier and router. It is not the primary
-statistical auditor.
-
-The Posit Assistant retains responsibility for:
-
-- targets dependency tracing;
-- interpretation of R code;
+- R-code inspection;
+- dependency tracing;
 - spatial-statistical reasoning;
-- assessment of priors and parameterisations;
-- package-documentation verification;
+- prior assessment;
+- package-documentation checks;
 - uncertainty-propagation analysis;
-- final classification;
-- final severity;
-- recommended corrections.
+- final classification or severity.
 
-# Appropriate TypeSafe uses
-
-TypeSafe may be used to determine:
-
-- whether concise pipeline evidence agrees with a concise reference
-  requirement;
-- whether cited evidence supports a proposed finding;
-- whether evidence is missing or not applicable;
-- which predefined finding category best fits an evidence pair;
-- whether a finding should be escalated for deeper Assistant review;
-- which selected reference extract is most relevant.
-
-Do not use TypeSafe to:
-
-- derive or verify equations;
-- interpret complete R functions or scripts;
-- select scientifically appropriate priors;
-- assess causal validity;
-- assess an entire model in one question;
-- assess the complete Section 3-to-7 design in one question;
-- generate corrections;
-- replace package documentation;
-- automatically confirm Critical or High findings.
-
-# TypeSafe evidence state
-
-Create one compact state for one pipeline configuration and one reference
+Use one compact state for one configuration dimension and one reference
 requirement.
 
-Include only:
+Independent atomic questions sharing that state may be submitted together.
 
-- check ID;
-- pipeline section;
-- model name;
-- target;
-- package and function;
-- package version or "unknown";
-- concise pipeline configuration;
-- precise pipeline location;
-- concise reference requirement;
-- conditions under which the requirement applies;
-- reference ID and location;
-- concise package-documentation evidence when relevant.
-
-Never send:
-
-- the complete QMD;
-- the complete HTML;
-- a complete script or function;
-- unrelated settings;
-- bibliography material not required for the check;
-- secrets, API keys, personal data or restricted research data.
-
-# TypeSafe questions
-
-Each question must test one atomic dimension.
-
-For the same compact evidence state, send all useful independent questions in
-one request rather than one request per question.
-
-Do not batch unrelated models or configuration dimensions merely to reduce
-request count.
+Do not send complete scripts, QMD files, HTML files, secrets, personal data or
+restricted research data.
 
 Use:
 
 - Noul for one proposition;
-- Choice for one category from a fixed set;
-- Score for one genuinely ordered dimension.
+- Choice for one categorical decision;
+- Score for one ordered dimension.
 
-Suitable Noul propositions include:
-
-- "The reference requirement applies to this model."
-- "The pipeline likelihood matches the reference."
-- "The pipeline link matches the reference."
-- "The cited pipeline evidence supports the proposed finding."
-- "The evidence demonstrates propagation of Section 3 uncertainty."
-- "The available evidence is sufficient to decide this configuration."
-
-Suitable Choice options for agreement status are:
+For Choice agreement status, use:
 
 - agrees;
 - partially_agrees;
@@ -1082,123 +885,40 @@ Suitable Choice options for agreement status are:
 - insufficient_evidence;
 - not_applicable.
 
-Define each Choice option clearly with:
+Preserve Choice and Score:
 
-- what it includes;
-- what it excludes;
-- examples only when they improve the category boundary.
+- result;
+- probability distribution;
+- confidence;
+- TypeSafe model version;
+- input and output token usage.
 
-Use Score only for one ordered dimension such as evidence strength:
+For Noul, preserve the Noul value and leave TypeSafe confidence empty.
 
-0. Insufficient.
-1. Limited.
-2. Substantial.
-3. Direct.
+TypeSafe confidence is not final audit confidence.
 
-Do not combine agreement, severity, evidence strength and inferential impact
-in one question.
-
-# TypeSafe interpretation
-
-For Choice and Score, preserve:
-
-- selected choice or score;
-- full probability distribution;
-- returned confidence;
-- exact TypeSafe model version;
-- input-token usage;
-- output-token usage.
-
-For Noul, preserve the Noul value.
-
-Noul does not return a separate Choice/Score confidence value. Leave
-typesafe_confidence empty for Noul.
-
-Do not treat:
-
-- TypeSafe confidence as final audit confidence;
-- selected probability as the probability that the complete finding is true;
-- high confidence as proof of scientific correctness;
-- a Noul value as a separate confidence statistic.
-
-Do not impose universal confidence thresholds.
-
-Use TypeSafe outputs as routing signals:
-
-- clear agreement with direct evidence:
-  candidate NO ISSUE, subject to normal verification;
-
-- clear contradiction with direct evidence:
-  detailed Assistant review;
-
-- split probabilities or limited evidence:
-  inspect more context;
-
-- insufficient evidence:
-  retrieve missing evidence or classify UNVERIFIABLE;
-
-- Critical or High candidate:
-  always re-check manually regardless of TypeSafe result.
-
-The audit must remain understandable and defensible if TypeSafe results are
-removed.
+All Critical and High candidates require independent manual verification.
 
 # Finding classifications
 
-Assign exactly one classification:
+Use exactly one:
 
-- CONFIRMED ISSUE:
-  direct contradiction or demonstrable implementation error.
-
-- PROBABLE ISSUE:
-  strong evidence of a problem, but one material dependency or assumption
-  remains unresolved.
-
-- DESIGN DECISION:
-  implementation differs from reference guidance but may be defensible if
-  documented and justified.
-
-- DOCUMENTATION GAP:
-  documentation and implementation are inconsistent or incomplete without
-  evidence that the implementation is invalid.
-
-- UNVERIFIABLE:
-  available evidence is insufficient.
-
-- NO ISSUE:
-  implementation agrees with the applicable requirement.
-
-# Severity
+- CONFIRMED ISSUE
+- PROBABLE ISSUE
+- DESIGN DECISION
+- DOCUMENTATION GAP
+- UNVERIFIABLE
+- NO ISSUE
 
 Assign severity separately:
 
-- Critical:
-  likely invalidates inference, interpretation or cross-stage data flow.
+- Critical
+- High
+- Medium
+- Low
+- None
 
-- High:
-  likely changes estimates, uncertainty or substantive conclusions
-  materially.
-
-- Medium:
-  weakens reliability, diagnostics, robustness or reproducibility.
-
-- Low:
-  documentation, traceability or maintainability issue.
-
-- None:
-  agreement, not applicable, or no demonstrated adverse consequence.
-
-# Audit confidence
-
-Assign final audit confidence from 0.0 to 1.0 based on:
-
-- directness of pipeline evidence;
-- completeness of reference evidence;
-- package-version certainty;
-- dependency tracing;
-- remaining assumptions.
-
-Do not copy TypeSafe confidence into audit confidence.
+Assign audit confidence from 0.0 to 1.0 based on evidence completeness.
 
 # Evidence requirements
 
@@ -1208,14 +928,12 @@ Every finding must include:
 - classification;
 - severity;
 - audit confidence;
+- actual model or outcome name;
 - pipeline section;
-- model;
 - target;
-- source file;
-- reliable line number, where available;
+- source file and reliable line number;
 - function, object or argument;
-- reference ID;
-- reference heading;
+- reference ID and heading;
 - concise pipeline evidence;
 - concise reference expectation;
 - consequence;
@@ -1223,7 +941,7 @@ Every finding must include:
 - unresolved evidence;
 - TypeSafe record, if used.
 
-Use stable IDs:
+Use namespaces:
 
 - S3-M1-001
 - S3-M2-001
@@ -1235,36 +953,18 @@ Use stable IDs:
 - DOC-001
 - PKG-001
 
-Do not invent line numbers, reference requirements, package behaviour or
-TypeSafe results.
+Do not invent evidence, line numbers, package behaviour or TypeSafe results.
 
-# Final outputs
+# Final disk outputs
 
 Write:
 
 OUTPUT_DIR/spatial-model-audit.md
-
-Use these sections:
-
-1. Audit scope and coverage
-2. Model inventory
-3. Reference sections inspected
-4. Summary verdict, maximum five bullets
-5. Section 3 findings
-6. Section 7 findings
-7. Section 3-to-7 data-flow findings
-8. Important agreements
-9. Unverifiable items
-10. Prioritised corrections
-11. Package-version and deprecation checks
-12. TypeSafe usage and limitations
-13. Audit limitations
-
-Write:
-
 OUTPUT_DIR/spatial-model-findings.csv
+OUTPUT_DIR/spatial-model-evidence.csv
+OUTPUT_DIR/audit-progress.md
 
-Use these columns:
+The findings CSV must include:
 
 - finding_id
 - classification
@@ -1295,11 +995,7 @@ Use these columns:
 - typesafe_routing_action
 - independent_verification_status
 
-Write:
-
-OUTPUT_DIR/spatial-model-evidence.csv
-
-Use these columns:
+The evidence CSV must include:
 
 - evidence_id
 - finding_id
@@ -1310,46 +1006,60 @@ Use these columns:
 - short_description
 - verification_status
 
-The final audit must consolidate the intermediate files without copying their
-complete contents unnecessarily.
+The final Markdown audit must include:
+
+- scope and coverage;
+- actual model inventory;
+- reference sections inspected;
+- summary verdict;
+- Section 3 findings;
+- Section 7 findings;
+- cross-stage findings;
+- agreements;
+- unverifiable items;
+- prioritised corrections;
+- package-version and deprecation checks;
+- TypeSafe usage and limitations;
+- audit limitations.
 
 # Final verification
 
+Before reporting completion:
 
-Before completion:
+1. re-check every Critical and High finding;
+2. confirm no finding relies only on keyword matching;
+3. distinguish errors, design decisions and documentation gaps;
+4. confirm the three actual Section 3 boundary methods were inspected;
+5. confirm all three Section 7 outcomes were inspected;
+6. confirm m1–m3 were treated as regression specifications, not Section 3
+   boundary methods;
+7. confirm the cross-stage path was traced;
+8. confirm package versions and deprecations were checked;
+9. confirm every finding has an evidence location;
+10. confirm CSV counts agree with the Markdown audit;
+11. confirm TypeSafe findings were independently checked;
+12. verify physically on disk that every required output exists, is non-empty
+    and is readable;
+13. record context, file-access, package-version and token limitations.
 
-1. Re-check every Critical and High finding manually.
-2. Confirm no finding relies only on a keyword match.
-3. Separate statistical errors from documentation gaps and defensible design
-   decisions.
-4. Confirm all three Section 3 models were inspected.
-5. Confirm all three Section 7 outcomes were inspected.
-6. Confirm Section 3-to-7 data flow was traced.
-7. Confirm package versions were checked where relevant.
-8. Confirm deprecated functions and arguments were checked.
-9. Confirm every finding has an evidence location.
-10. Confirm CSV counts agree with the Markdown audit.
-11. Confirm TypeSafe results were independently verified.
-12. Record file-access, package-version, context and token limitations.
-13. Do not claim complete coverage when a required source or model could not
-    be inspected.
-14. Verify on disk that every required output file exists, is non-empty, and is readable before reporting completion.
+Do not report completion unless all required output files have been verified
+on disk.
 
 # Chat response
 
-After writing all files, return only:
+Return only:
 
 - OUTPUT_DIR;
-- files created;
+- files physically created;
 - count by classification;
 - count by severity;
-- whether all three Section 3 models were inspected;
-- whether all three Section 7 outcomes were inspected;
-- whether Section 3-to-7 data flow was traced;
+- actual Section 3 methods inspected;
+- Section 7 outcomes inspected;
+- confirmation that m1–m3 were treated correctly;
+- whether cross-stage flow was traced;
 - whether package deprecations were checked;
 - whether TypeSafe was used;
-- TypeSafe token usage, if used;
-- incomplete or unverifiable steps.
+- remaining incomplete or unverifiable steps.
 
 Do not reproduce the complete audit in chat. Do not report completion unless all required files have been verified on disk.
 ````
