@@ -164,28 +164,6 @@ Do not repeat findings from Steps 1–6. Synthesise only what the step-by-step v
 Repair the existing pre-audit reference pack for the audit of pipeline
 Sections 3 and 7.
 
-This is a targeted repair task, not a complete rerun.
-
-The previous pre-audit incorrectly declared the project ready despite:
-
-1. missing:
-   .ai-context/spatial-models/PACKAGE_CONTEXT.md
-
-2. missing:
-   .ai-context/spatial-models/extracts/
-   and its selected reference Markdown files;
-
-3. an internal contradiction in PRE_AUDIT_STATUS.md: it declared readiness
-   while also saying that m1, m2 and m3 were unclear;
-
-4. failure to apply the clarification already present in AGENTS.md:
-
-   "its m1–m3 identify regression specifications, not Section 3 boundary
-   methods"
-
-Verify the current wording and location in AGENTS.md. The previous location
-was approximately line 50, but do not assume the line number remains fixed.
-
 # Operating rule
 
 Apply Ponytail full mode:
